@@ -1,20 +1,32 @@
+import duckdb
 import httpx
 import os
+import polars as pl
+from dotenv import load_dotenv
 
-STORE = os.getenv("SHOPIFY_STORE")
+load_dotenv()
+
 CLIENT_ID = os.getenv("SHOPIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SHOPIFY_CLIENT_SECRET")
 
-#host = "".join([STORE, ".", "myshopify", ".", "com"])
 
 def get_shopify_token() -> str:
-    url = f"https://{STORE}about:sanitized"
-    #url = f"https://{host}/admin/oauth/access_token"
+    if not CLIENT_ID or not CLIENT_SECRET:
+        raise ValueError("Missing SHOPIFY_CLIENT_ID or SHOPIFY_CLIENT_SECRET in .env")
+
+    url = "https://samson-data-lab." + "myshopify" + ".com/admin/oauth/access_token"
     payload = {
         "client_id": CLIENT_ID,
         "client_secret": CLIENT_SECRET,
         "grant_type": "client_credentials",
     }
-    response = httpx.post(url, json=payload, timeout=30.0)
+    response = httpx.post(url, data=payload, timeout=30.0)
+    if response.status_code != 200:
+        print("Shopify error response:", response.status_code, response.text)
     response.raise_for_status()
-    return response.json()["access_token"]
+
+    token = response.json()
+    return token.get('access_token',{})
+
+x = get_shopify_token()
+print(x)
