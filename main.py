@@ -50,6 +50,7 @@ def fetch_products(token: str) -> list[dict]:
     """
     response = httpx.post(url, headers=headers, json={"query": query}, timeout=30.0)
     response.raise_for_status()
+    print('here is response man ',response.text)
     edges = response.json()["data"]["products"]["edges"]
     return [
         {
