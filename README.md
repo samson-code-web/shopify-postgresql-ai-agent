@@ -4,6 +4,12 @@ A small Python data application that receives Shopify order webhooks, stores ord
 
 This repository is a learning/prototype project with a useful end-to-end shape. It is not a turnkey, production-hardened commerce platform; review the operational and security notes below before connecting a live store or real customer data.
 
+## DEMO
+
+![a conversation with ai assistant](assets/chat-sample.png)
+
+![an example of how the assistant block any sql injection ](assets/sql-injection-attempt.png)
+
 ## Who this project is for
 
 - **Store owners:** See how order events can be stored, followed by an AI-drafted customer email, and explored through a simple analyst interface.
