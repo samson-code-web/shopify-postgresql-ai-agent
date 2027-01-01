@@ -1,0 +1,31 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+service-account.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+ENV/
+
+# Test and lint artifacts
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Local databases, logs, and build output
+*.db
+*.sqlite
+*.sqlite3
+*.log
+build/
+dist/
